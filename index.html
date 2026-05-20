@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Katie Delgado — Applied AI Engineer & Life Sciences</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F7F5F0;
+    --surface: #FFFFFF;
+    --text: #1A1A18;
+    --text-muted: #6B6B65;
+    --text-faint: #A8A8A2;
+    --border: rgba(26,26,24,0.1);
+    --border-strong: rgba(26,26,24,0.2);
+    --science: #0F6E56;
+    --science-bg: #E8F5F0;
+    --staffing: #185FA5;
+    --staffing-bg: #E8F0FA;
+    --accent: #D85A30;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(247,245,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+    padding: 0 2rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  /* LAYOUT */
+  main { padding-top: 56px; }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  section { padding: 5rem 0; border-bottom: 0.5px solid var(--border); }
+  section:last-child { border-bottom: none; }
+
+  /* HERO */
+  .hero {
+    padding: 6rem 0 5rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .hero-eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(42px, 7vw, 68px);
+    line-height: 1.05;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--text-muted);
+  }
+
+  .hero-bio {
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--text-muted);
+    max-width: 560px;
+    margin-bottom: 2rem;
+  }
+
+  .hero-bio strong { color: var(--text); font-weight: 500; }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 2.5rem;
+  }
+
+  .tag {
+    font-size: 12px;
+    font-weight: 400;
+    padding: 5px 12px;
+    border-radius: 100px;
+    background: var(--surface);
+    border: 0.5px solid var(--border-strong);
+    color: var(--text-muted);
+    letter-spacing: 0.01em;
+  }
+
+  .hero-contact {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .hero-contact a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .hero-contact a:hover { color: var(--text); }
+
+  .hero-contact .sep { color: var(--border-strong); }
+
+  /* SECTION HEADERS */
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .section-count {
+    font-size: 12px;
+    color: var(--text-faint);
+    font-weight: 400;
+  }
+
+  /* TRACK DIVIDERS */
+  .track-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 2.5rem 0 1.5rem;
+  }
+
+  .track-divider:first-child { margin-top: 0; }
+
+  .track-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  .track-label.science { background: var(--science-bg); color: var(--science); }
+  .track-label.staffing { background: var(--staffing-bg); color: var(--staffing); }
+  .track-label.ai { background: var(--staffing-bg); color: var(--staffing); }
+
+  .track-line { flex: 1; height: 0.5px; background: var(--border); }
+
+  /* PROJECT CARDS */
+  .project-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .project-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+  }
+
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.75rem;
+    gap: 1rem;
+  }
+
+  .project-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 19px;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .project-link {
+    font-size: 12px;
+    color: var(--text-faint);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    transition: color 0.2s;
+    padding-top: 4px;
+  }
+
+  .project-link:hover { color: var(--text-muted); }
+
+  .project-link svg { width: 11px; height: 11px; }
+
+  .stack-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 0.875rem;
+  }
+
+  .pill {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 100px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+
+  .pill-blue { background: var(--staffing-bg); color: var(--staffing); }
+  .pill-green { background: var(--science-bg); color: var(--science); }
+
+  .project-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  /* EXPERIENCE */
+  .exp-item {
+    padding: 1.5rem 0;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .exp-item:last-child { border-bottom: none; }
+
+  .exp-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.25rem;
+    gap: 1rem;
+  }
+
+  .exp-role {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px;
+    color: var(--text);
+  }
+
+  .exp-dates {
+    font-size: 12px;
+    color: var(--text-faint);
+    white-space: nowrap;
+    font-weight: 300;
+  }
+
+  .exp-org {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    padding: 0;
+  }
+
+  .exp-bullets li {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--text-muted);
+    padding-left: 1.25rem;
+    position: relative;
+    margin-bottom: 0.3rem;
+  }
+
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--text-faint);
+    font-size: 12px;
+    top: 2px;
+  }
+
+  /* EDUCATION */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .edu-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+  }
+
+  .edu-school {
+    font-family: 'DM Serif Display', serif;
+    font-size: 15px;
+    color: var(--text);
+    margin-bottom: 0.35rem;
+  }
+
+  .edu-degree {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* CTA */
+  .cta-section {
+    padding: 4rem 0 5rem;
+    border-bottom: none;
+  }
+
+  .cta-box {
+    background: var(--text);
+    border-radius: 16px;
+    padding: 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .cta-heading {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--bg);
+    margin-bottom: 0.5rem;
+  }
+
+  .cta-sub {
+    font-size: 14px;
+    color: rgba(247,245,240,0.55);
+  }
+
+  .cta-sub a {
+    color: rgba(247,245,240,0.75);
+    text-decoration: none;
+  }
+
+  .cta-sub a:hover { color: var(--bg); }
+
+  .cta-btn {
+    background: var(--bg);
+    color: var(--text);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: opacity 0.2s;
+    display: inline-block;
+  }
+
+  .cta-btn:hover { opacity: 0.85; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow { animation: fadeUp 0.5s ease both; }
+  .hero h1 { animation: fadeUp 0.55s 0.07s ease both; }
+  .hero-bio { animation: fadeUp 0.55s 0.14s ease both; }
+  .hero-tags { animation: fadeUp 0.55s 0.21s ease both; }
+  .hero-contact { animation: fadeUp 0.55s 0.28s ease both; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    nav { padding: 0 1.25rem; }
+    .container { padding: 0 1.25rem; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .cta-box { flex-direction: column; align-items: flex-start; }
+    .hero h1 { font-size: 38px; }
+    .nav-links { gap: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-name">Katie Delgado</a>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <p class="hero-eyebrow">Applied AI Engineer · Life Sciences · Technical Founder</p>
+      <h1>Katie<br><em>Delgado</em></h1>
+      <p class="hero-bio">
+        Technology entrepreneur with deep roots in <strong>life sciences and applied AI</strong>. As CEO of Marvel Genomics — spun out of Cold Spring Harbor Laboratory — I led commercialization of next-generation sequencing technology, working directly with Northwell, Columbia University, Memorial Sloan Kettering, and CSHL. Over the past two years I've shifted focus to building production AI systems using the Claude API, agent pipelines, and custom MCP servers.
+      </p>
+      <div class="hero-tags">
+        <span class="tag">Genomics</span>
+        <span class="tag">Claude API</span>
+        <span class="tag">MCP Servers</span>
+        <span class="tag">Python</span>
+        <span class="tag">Next.js</span>
+        <span class="tag">TypeScript</span>
+        <span class="tag">AWS</span>
+        <span class="tag">Agent Architectures</span>
+        <span class="tag">Docker</span>
+        <span class="tag">PostgreSQL</span>
+      </div>
+      <div class="hero-contact">
+        <a href="mailto:katie.a.delgado@gmail.com">katie.a.delgado@gmail.com</a>
+        <span class="sep">·</span>
+        <span>516.971.7785</span>
+        <span class="sep">·</span>
+        <span>New York</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Projects</h2>
+      </div>
+
+      <div class="track-divider">
+        <span class="track-label science">Life sciences</span>
+        <div class="track-line"></div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-name">Marvel Genomics — SMASH Platform</span>
+        </div>
+        <div class="stack-pills">
+          <span class="pill pill-green">Next-gen sequencing</span>
+          <span class="pill pill-green">Copy number variants</span>
+          <span class="pill pill-green">AWS</span>
+          <span class="pill pill-green">Docker</span>
+          <span class="pill pill-green">CMS / PLA</span>
+        </div>
+        <p class="project-desc">Commercialized SMASH, a next-generation sequencing technology for detecting copy number variants, out of Cold Spring Harbor Laboratory. Containerized research software for AWS cloud deployment, obtained CMS PLA code through the full regulatory process, and ran clinical pilot studies with Northwell, Columbia University, and Memorial Sloan Kettering.</p>
+      </div>
+
+      <div class="track-divider">
+        <span class="track-label ai">AI & recruiting technology</span>
+        <div class="track-line"></div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-name">Talnexis</span>
+          <a class="project-link" href="https://talnexis.com" target="_blank">
+            talnexis.com
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10L10 2M10 2H5M10 2V7"/></svg>
+          </a>
+        </div>
+        <div class="stack-pills">
+          <span class="pill pill-blue">Python</span>
+          <span class="pill pill-blue">Next.js</span>
+          <span class="pill pill-blue">TypeScript</span>
+          <span class="pill pill-blue">PostgreSQL</span>
+          <span class="pill pill-blue">Claude API</span>
+          <span class="pill pill-blue">FastMCP</span>
+          <span class="pill pill-blue">Docker</span>
+          <span class="pill pill-blue">Railway</span>
+        </div>
+        <p class="project-desc">Hiring intelligence platform tracking 98 tech companies (Anthropic, OpenAI, Nvidia, Stripe, Palantir) by crawling Greenhouse, Lever, Ashby, and Workday daily. A signal detection engine identifies seven strategic hiring patterns — AI hiring surges, geographic expansion, go-to-market shifts — then uses Claude Haiku to generate analyst-quality summaries. Ships a custom MCP server built on FastMCP that exposes live hiring data as queryable tools directly inside Claude Code.</p>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-name">Swift Screen</span>
+        </div>
+        <div class="stack-pills">
+          <span class="pill pill-blue">Python</span>
+          <span class="pill pill-blue">Flask</span>
+          <span class="pill pill-blue">SQLite</span>
+          <span class="pill pill-blue">Claude API</span>
+          <span class="pill pill-blue">PyMuPDF</span>
+          <span class="pill pill-blue">APScheduler</span>
+          <span class="pill pill-blue">Railway</span>
+        </div>
+        <p class="project-desc">Full recruiter workflow platform that ingests candidates from JobDiva via API and uses Claude to score each applicant 0–10 on fit — factoring in skills match, location, years of experience, and tenure stability. Generates branded PDF and Word submission packages, performs true PDF redaction via PyMuPDF, and automatically notifies recruiters and candidates the moment a score clears 7.0.</p>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-name">RF-Careers</span>
+          <a class="project-link" href="https://rf-careers.com" target="_blank">
+            rf-careers.com
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10L10 2M10 2H5M10 2V7"/></svg>
+          </a>
+        </div>
+        <div class="stack-pills">
+          <span class="pill pill-blue">Python</span>
+          <span class="pill pill-blue">Flask</span>
+          <span class="pill pill-blue">SQLite</span>
+          <span class="pill pill-blue">APScheduler</span>
+          <span class="pill pill-blue">Node / Vite</span>
+          <span class="pill pill-blue">Railway</span>
+        </div>
+        <p class="project-desc">Niche job board for RF, antenna, and wireless engineers. Aggregates listings from 59+ sources weekly via a scheduled scraper and delivers an automated weekly email digest to subscribers.</p>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-name">Crossfire Consulting Dashboard</span>
+        </div>
+        <div class="stack-pills">
+          <span class="pill pill-blue">Python</span>
+          <span class="pill pill-blue">Flask</span>
+          <span class="pill pill-blue">Railway</span>
+        </div>
+        <p class="project-desc">Password-protected internal dashboard tracking recruiter and sales performance — billing headcount, gross margin, submittals, and starts by person and month. An automated pipeline scrapes the internal portal and processes the weekly Gmail report, eliminating manual data entry entirely.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Experience</h2>
+      </div>
+
+      <div class="track-divider">
+        <span class="track-label science">Life sciences</span>
+        <div class="track-line"></div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <span class="exp-role">CEO</span>
+          <span class="exp-dates">2019 – 2025</span>
+        </div>
+        <p class="exp-org">Marvel Genomics · Cold Spring Harbor Laboratory spinout</p>
+        <ul class="exp-bullets">
+          <li>Raised seed round with NYS seed fund and private investor</li>
+          <li>Negotiated sponsored research agreements with Northwell and Columbia University for SMASH pilot studies</li>
+          <li>Containerized SMASH from academic lab to AWS; obtained CMS PLA code start-to-finish</li>
+          <li>Completed research studies with Memorial Sloan Kettering and CSHL</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <span class="exp-role">Entrepreneur in Residence</span>
+          <span class="exp-dates">2018 – 2020</span>
+        </div>
+        <p class="exp-org">Cold Spring Harbor Laboratory</p>
+        <ul class="exp-bullets">
+          <li>Developed market analysis and commercialization plans for several laboratory technologies</li>
+          <li>Assisted in creating a new CLIA/CLEP-approved clinical lab; worked with scientists and patent attorneys on patent strategy</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <span class="exp-role">Licensing Partner</span>
+          <span class="exp-dates">2016 – 2022</span>
+        </div>
+        <p class="exp-org">Hairpin Technologies · Exclusive CSHL licensing agent</p>
+        <ul class="exp-bullets">
+          <li>Generated $1.7M+ in licensing revenue for shRNA technology portfolio</li>
+          <li>Built a Google patent scraping tool to identify and qualify potential licensing partners</li>
+        </ul>
+      </div>
+
+      <div class="track-divider">
+        <span class="track-label staffing">Staffing & technology</span>
+        <div class="track-line"></div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <span class="exp-role">Co-founder & COO</span>
+          <span class="exp-dates">2007 – present</span>
+        </div>
+        <p class="exp-org">Crossfire Consulting Corp</p>
+        <ul class="exp-bullets">
+          <li>Grew technology staffing and software development firm from 3 to 200+ consultants</li>
+          <li>Managed Fortune 500 accounts including Verizon, Cablevision, NYPA, and Charter</li>
+          <li>Built AI-powered recruiting tools using Claude Code: scoring, outreach, resume formatting, and performance dashboards</li>
+          <li>Managed medical SaaS project from design through HIPAA compliance certification</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <span class="exp-role">System Engineer (Contractor)</span>
+          <span class="exp-dates">2001 – 2007</span>
+        </div>
+        <p class="exp-org">Verizon · White Plains, NY</p>
+        <ul class="exp-bullets">
+          <li>One of three developers who built the Wholesale Markets Portal using Java/JSP with Vignette technologies</li>
+          <li>Authored system requirements and led client and development team meetings across ~6 releases per year</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Education</h2>
+      </div>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <p class="edu-school">Columbia University</p>
+          <p class="edu-degree">MS, Biotechnology</p>
+        </div>
+        <div class="edu-card">
+          <p class="edu-school">NYU Stern</p>
+          <p class="edu-degree">MBA, Finance</p>
+        </div>
+        <div class="edu-card">
+          <p class="edu-school">Colgate University</p>
+          <p class="edu-degree">BA, Molecular Biology<br>Magna Cum Laude · Honors</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="contact">
+    <div class="container">
+      <div class="cta-box">
+        <div>
+          <p class="cta-heading">Currently applying to Anthropic<br>Beneficial Deployments</p>
+          <p class="cta-sub">
+            <a href="mailto:katie.a.delgado@gmail.com">katie.a.delgado@gmail.com</a>
+            &nbsp;·&nbsp; 516.971.7785
+          </p>
+        </div>
+        <a class="cta-btn" href="mailto:katie.a.delgado@gmail.com">Get in touch</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>
